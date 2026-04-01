@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workday - Працівники</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 5px 10px; text-decoration: none; background: #007bff; color: white; border-radius: 3px; }
+        .btn-danger { background: #dc3545; }
+    </style>
+</head>
+<body>
+    <h2>Список працівників (Workday)</h2>
+    <a href="/add" class="btn">Додати нового працівника</a>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>ПІБ</th>
+            <th>Відділ</th>
+            <th>Дії</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.full_name }}</td>
+            <td>{{ emp.department }}</td>
+            <td>
+                <a href="/edit/{{ emp.id }}" class="btn">Редагувати</a>
+                <a href="/delete/{{ emp.id }}" class="btn btn-danger" onclick="return confirm('Видалити?');">Видалити</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
