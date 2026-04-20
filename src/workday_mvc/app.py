@@ -16,7 +16,10 @@ def add_employee():
     if request.method == 'POST':
         name = request.form['full_name']
         department = request.form['department']
-        payroll_service.create_employee(name, department)
+        email = request.form['email']
+        position = request.form['position']
+        
+        payroll_service.create_employee(name, department, email, position)
         return redirect(url_for('index'))
     
     return render_template('form.html', employee=None)
@@ -26,7 +29,10 @@ def edit_employee(emp_id):
     if request.method == 'POST':
         name = request.form['full_name']
         department = request.form['department']
-        payroll_service.update_employee(emp_id, name, department)
+        email = request.form['email']
+        position = request.form['position']
+        
+        payroll_service.update_employee(emp_id, name, department, email, position)
         return redirect(url_for('index'))
     
     emp = payroll_service.get_employee(emp_id)
